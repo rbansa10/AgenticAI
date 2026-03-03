@@ -1,0 +1,3 @@
+crewai[google-genai, litellm]
+crewai-tools
+python-dotenv

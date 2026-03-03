@@ -1,0 +1,10 @@
+gradio==5.4.0
+langchain-groq==0.2.0
+langchain-core
+langchain-text-splitters
+langchain-community
+faiss-cpu
+sentence-transformers
+pypdf
+httpx
+python-dotenv

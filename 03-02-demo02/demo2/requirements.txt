@@ -1,0 +1,9 @@
+langchain
+langchain-google-genai
+langchain-groq
+fastapi
+uvicorn
+langserve
+sse_starlette
+python-dotenv
+setuptools

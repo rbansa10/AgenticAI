@@ -1,0 +1,9 @@
+langgraph
+crewai-tools
+langchain
+langchain_community
+langchain_google_genai
+langchain_groq
+grandalf
+ddgs
+python-dotenv
