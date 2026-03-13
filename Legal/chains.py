@@ -1,7 +1,6 @@
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-from langchain_core.runnables import RunnablePassthrough
-from langchain_groq import ChatGroq
+from langchain_google_genai import ChatGoogleGenerativeAI
 import os
 
 def format_docs(docs):
@@ -36,10 +35,10 @@ def build_rag_chain(vectorstore=None, case_docs=None, api_key=None):
     Be concise and authoritative.
     """)
     
-    llm = ChatGroq(
-        groq_api_key=api_key or os.getenv("GROQ_API_KEY"), 
+    llm = ChatGoogleGenerativeAI(
+        google_api_key=api_key or os.getenv("GOOGLE_API_KEY"),
         temperature=0.1,
-        model_name="llama3.1-70b-versatile"
+        model="gemini-2.0-flash",
     )
     
     # Build chain
@@ -60,7 +59,7 @@ def build_rag_chain(vectorstore=None, case_docs=None, api_key=None):
         {
             "context": get_context,
             "case_context": get_case_context,
-            "question": RunnablePassthrough()
+            "question": lambda x: x["question"],
         }
         | prompt
         | llm

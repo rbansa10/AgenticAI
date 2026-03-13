@@ -1,0 +1,25 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# FAISS index (large binary, regenerated from PDFs)
+faiss_index/
+
+# Environment / secrets
+.env
+*.env
+
+# Backup folder
+Legal_Backup_*/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+*.swp
